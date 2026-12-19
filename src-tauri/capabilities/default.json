@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Main logbook window",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-save"]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "aetherlog"
+version = "0.1.0"
+edition = "2021"
+[features]
+default = ["desktop"]
+desktop = ["dep:tauri", "dep:tauri-build", "dep:tauri-plugin-dialog"]
+[[bin]]
+name = "aetherlog"
+path = "src/main.rs"
+required-features = ["desktop"]
+[build-dependencies]
+tauri-build = { version = "2", features = [], optional = true }
+[dependencies]
+tauri = { version = "2", features = [], optional = true }
+tauri-plugin-dialog = {version = "2", optional = true}
+serde = { version = "1", features = ["derive"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "macros"] }
+tokio = { version = "1", features = ["sync", "time", "rt", "net"] }
+tokio-tungstenite = "0.26"
+futures-util = "0.3"
+chrono = { version = "0.4", features = ["serde"] }
